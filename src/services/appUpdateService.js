@@ -329,10 +329,12 @@ class AppUpdateService {
   async startUpdate(apkUrl) {
     // Fastly edge CDN URL (Mumbai node) with zero-redirect HTTP 200 stream
     const rawFastlyCdnUrl = 'https://raw.githubusercontent.com/ImBajrangi/foody_vrinda_app_v4/main/Foody-Vrinda-Latest.apk';
-    const fallbackReleaseUrl = 'https://github.com/ImBajrangi/foody_vrinda_app_v4/releases/latest/download/Foody-Vrinda-Latest.apk';
 
-    // Prioritize direct zero-redirect CDN stream to prevent Android 100% download hang
-    const targetUrl = apkUrl || rawFastlyCdnUrl || fallbackReleaseUrl;
+    // GitHub Releases download URLs 302-redirect to temporary signed blob URLs which
+    // cause Android Chrome's Download Manager to hang at 100% on .crdownload.
+    // Strictly prioritize direct zero-redirect Fastly CDN stream to avoid this hang.
+    const isRedirectingReleaseUrl = !apkUrl || apkUrl.includes('releases/download') || apkUrl.includes('releases/latest');
+    const targetUrl = isRedirectingReleaseUrl ? rawFastlyCdnUrl : apkUrl;
 
     if (Capacitor.isNativePlatform()) {
       // In native Android app, open via system browser so Android DownloadManager processes it in the notification bar

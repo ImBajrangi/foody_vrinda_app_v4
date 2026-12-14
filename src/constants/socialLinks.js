@@ -9,7 +9,7 @@ export const SOCIAL_LINKS = {
   pinterest: 'https://pinterest.com/vrindopnishad',
   facebook: 'https://facebook.com/vrindopnishad',
   handle: '@vrindopnishad',
-  supportEmail: 'vrinda.connect.us@gmail.com'
+  supportEmail: 'connect@vrindopnishad.in'
 };
 
 export const SOCIAL_CHANNELS = [

@@ -1184,7 +1184,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                   </a>
                   <span>•</span>
                   <a
-                    href="mailto:vrinda.connect.us@gmail.com"
+                    href="mailto:connect@vrindopnishad.in"
                     className="hover:text-stone-900 dark:hover:text-white transition-colors"
                   >
                     Contact Support
